@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kedai kopi sangrai mandiri dan dapur masakan rumahan di Tebet, Jakarta Selatan. Buka setiap hari mulai pukul 07.00 WIB.">
+    <title>Dapur & Seduh Senja | Kopi Sangrai & Masakan Nusantara</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif']
+                    },
+                    colors: {
+                        stone: {
+                            925: '#141210',
+                            950: '#0c0a09'
+                        },
+                        amber: {
+                            450: '#e58e26'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Anti-slop base affordances */
+        a, button, [role="button"] { cursor: pointer; }
+        :focus-visible { outline: 2px solid #e58e26; outline-offset: 2px; }
+    </style>
+</head>
+<body class="bg-stone-950 text-stone-200 font-sans antialiased selection:bg-amber-500 selection:text-stone-950">
+
+    <!-- Prototype Header Banner (Ali Tech) -->
+    <div class="bg-stone-900 border-b border-stone-800 text-stone-300 text-xs py-2 px-4">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Contoh Website UMKM oleh <strong>Ali Tech</strong></span>
+            </div>
+            <a href="https://wa.me/6281234567890?text=Halo%20Ali%20Tech,%20saya%20mau%20buatkan%20website%20seperti%20demo%20Dapur%20Senja" class="text-amber-450 hover:underline font-semibold flex items-center gap-1">
+                Buat Website untuk Usaha Anda &rarr;
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="bg-stone-950/90 backdrop-blur-md border-b border-stone-800/80 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#" class="flex flex-col">
+                <span class="font-serif text-2xl tracking-tight text-stone-100 italic">Dapur & Seduh Senja</span>
+                <span class="text-[10px] tracking-widest text-stone-400 uppercase">Tebet, Jakarta Selatan</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm text-stone-300 font-medium">
+                <a href="#cerita" class="hover:text-amber-450 transition-colors">Tentang</a>
+                <a href="#menu" class="hover:text-amber-450 transition-colors">Daftar Menu</a>
+                <a href="#lokasi" class="hover:text-amber-450 transition-colors">Lokasi & Jam Buka</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="cartBtn" onclick="toggleCartDrawer()" class="relative bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
+                    <span>Pesanan</span>
+                    <span id="cartCountBadge" class="bg-amber-500 text-stone-950 text-[10px] font-bold px-1.5 py-0.2 rounded-full hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="max-w-5xl mx-auto px-4 py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-stone-800/60">
+            <div class="md:col-span-7 space-y-6">
+                <p class="text-xs font-semibold tracking-wider uppercase text-amber-450">Kedai Kopi & Dapur Hangat</p>
+                <h1 class="font-serif text-4xl sm:text-6xl text-stone-100 tracking-tight leading-[1.08]">
+                    Kopi sangrai sendiri dan santapan rumahan yang jujur di lidah.
+                </h1>
+                <p class="text-stone-400 text-base max-w-lg leading-relaxed">
+                    Setiap cangkir diseduh dari biji arabika petani lokal Dampit dan Gayo. Dapur kami menyajikan hidangan sederhana dengan bumbu ulek segar tanpa penyedap berlebih.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#menu" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-sm px-6 py-3 rounded-lg transition-colors">
+                        Buka Daftar Menu
+                    </a>
+                    <a href="#lokasi" class="bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 text-sm font-medium px-5 py-3 rounded-lg transition-colors">
+                        Lihat Alamat & Jam Buka
+                    </a>
+                </div>
+            </div>
+            <div class="md:col-span-5">
+                <div class="relative rounded-2xl overflow-hidden border border-stone-800 bg-stone-900 aspect-[4/5] shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80" 
+                        alt="Suasana menyeduh kopi di Dapur & Seduh Senja" 
+                        class="w-full h-full object-cover"
+                        loading="eager"
+                        fetchpriority="high"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- Ringkasan Operasional -->
+        <section class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 border-b border-stone-800/60 text-xs">
+            <div>
+                <p class="text-stone-500 uppercase tracking-wider font-semibold">Buka Setiap Hari</p>
+                <p class="text-stone-200 font-semibold text-sm mt-1">07.00 - 22.00 WIB</p>
+                <p class="text-stone-400 mt-0.5">Termasuk akhir pekan</p>
+            </div>
+            <div>
+                <p class="text-stone-500 uppercase tracking-wider font-semibold">Fasilitas Meja</p>
+                <p class="text-stone-200 font-semibold text-sm mt-1">WiFi 100 Mbps & Stopkontak</p>
+                <p class="text-stone-400 mt-0.5">Nyaman untuk kerja laptop</p>
+            </div>
+            <div>
+                <p class="text-stone-500 uppercase tracking-wider font-semibold">Biji Pilihan</p>
+                <p class="text-stone-200 font-semibold text-sm mt-1">100% Arabika Indonesia</p>
+                <p class="text-stone-400 mt-0.5">Disangrai setiap Selasa</p>
+            </div>
+            <div>
+                <p class="text-stone-500 uppercase tracking-wider font-semibold">Layanan Pesanan</p>
+                <p class="text-stone-200 font-semibold text-sm mt-1">Dine-in, Takeaway, Delivery</p>
+                <p class="text-stone-400 mt-0.5">Langsung ke kasir via WA</p>
+            </div>
+        </section>
+
+        <!-- Menu Section Interaktif -->
+        <section id="menu" class="max-w-5xl mx-auto px-4 py-16">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-stone-100">Daftar Menu & Harga</h2>
+                    <p class="text-stone-400 text-sm mt-1">Pilih hidangan untuk menambahkan ke ringkasan pesanan WhatsApp Anda.</p>
+                </div>
+                <!-- Filter Tabs -->
+                <div class="flex items-center gap-2 bg-stone-900 border border-stone-800 p-1 rounded-lg text-xs" role="tablist">
+                    <button onclick="filterCategory('semua')" class="cat-btn bg-stone-800 text-stone-100 font-medium px-3 py-1.5 rounded-md transition-colors" data-cat="semua">Semua</button>
+                    <button onclick="filterCategory('kopi')" class="cat-btn text-stone-400 hover:text-stone-200 px-3 py-1.5 rounded-md transition-colors" data-cat="kopi">Kopi</button>
+                    <button onclick="filterCategory('makanan')" class="cat-btn text-stone-400 hover:text-stone-200 px-3 py-1.5 rounded-md transition-colors" data-cat="makanan">Makanan</button>
+                    <button onclick="filterCategory('camilan')" class="cat-btn text-stone-400 hover:text-stone-200 px-3 py-1.5 rounded-md transition-colors" data-cat="camilan">Camilan</button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Menu Item 1 -->
+                <div class="menu-item bg-stone-900/60 border border-stone-800/80 rounded-xl p-4 flex flex-col justify-between" data-category="kopi">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-medium text-stone-100 text-base">Kopi Susu Senja</h3>
+                            <span class="text-amber-450 font-semibold text-sm">Rp 22.000</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mt-1.5 leading-relaxed">
+                            Espresso dobel shot biji Dampit, susu murni segar, dan sirup aren organik Jawa Barat.
+                        </p>
+                    </div>
+                    <button onclick="addToCart('Kopi Susu Senja', 22000)" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold py-2 rounded-lg transition-colors">
+                        + Tambah ke Pesanan
+                    </button>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="menu-item bg-stone-900/60 border border-stone-800/80 rounded-xl p-4 flex flex-col justify-between" data-category="kopi">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-medium text-stone-100 text-base">Filter Manual (V60)</h3>
+                            <span class="text-amber-450 font-semibold text-sm">Rp 28.000</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mt-1.5 leading-relaxed">
+                            Seduhan biji single origin Gayo washed dengan profil rasa buah persik dan jeruk manis.
+                        </p>
+                    </div>
+                    <button onclick="addToCart('Filter Manual V60', 28000)" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold py-2 rounded-lg transition-colors">
+                        + Tambah ke Pesanan
+                    </button>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="menu-item bg-stone-900/60 border border-stone-800/80 rounded-xl p-4 flex flex-col justify-between" data-category="makanan">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-medium text-stone-100 text-base">Nasi Cumi Cabai Ijo</h3>
+                            <span class="text-amber-450 font-semibold text-sm">Rp 36.000</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mt-1.5 leading-relaxed">
+                            Cumi asin empuk tumis cabai ijo dan bawang merah, disajikan bersama nasi pulen hangat dan dadar renyah.
+                        </p>
+                    </div>
+                    <button onclick="addToCart('Nasi Cumi Cabai Ijo', 36000)" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold py-2 rounded-lg transition-colors">
+                        + Tambah ke Pesanan
+                    </button>
+                </div>
+
+                <!-- Menu Item 4 -->
+                <div class="menu-item bg-stone-900/60 border border-stone-800/80 rounded-xl p-4 flex flex-col justify-between" data-category="makanan">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-medium text-stone-100 text-base">Ayam Goreng Lengkuas</h3>
+                            <span class="text-amber-450 font-semibold text-sm">Rp 34.000</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mt-1.5 leading-relaxed">
+                            Paha ayam ungkep rempah kunyit dan serundeng lengkuas kering, sambal terasi matang, lalapan.
+                        </p>
+                    </div>
+                    <button onclick="addToCart('Ayam Goreng Lengkuas', 34000)" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold py-2 rounded-lg transition-colors">
+                        + Tambah ke Pesanan
+                    </button>
+                </div>
+
+                <!-- Menu Item 5 -->
+                <div class="menu-item bg-stone-900/60 border border-stone-800/80 rounded-xl p-4 flex flex-col justify-between" data-category="camilan">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-medium text-stone-100 text-base">Pisang Goreng Wijen</h3>
+                            <span class="text-amber-450 font-semibold text-sm">Rp 20.000</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mt-1.5 leading-relaxed">
+                            Pisang kepok pontianak balut adonan tepung beras renyah dengan taburan biji wijen dan madu hutan.
+                        </p>
+                    </div>
+                    <button onclick="addToCart('Pisang Goreng Wijen', 20000)" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold py-2 rounded-lg transition-colors">
+                        + Tambah ke Pesanan
+                    </button>
+                </div>
+
+                <!-- Menu Item 6 -->
+                <div class="menu-item bg-stone-900/60 border border-stone-800/80 rounded-xl p-4 flex flex-col justify-between" data-category="camilan">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-medium text-stone-100 text-base">Tahu Lada Garam</h3>
+                            <span class="text-amber-450 font-semibold text-sm">Rp 18.000</span>
+                        </div>
+                        <p class="text-stone-400 text-xs mt-1.5 leading-relaxed">
+                            Potongan tahu sutra goreng garing ditumis dengan irisan cabai rawit merah, bawang putih cincang, dan daun bawang.
+                        </p>
+                    </div>
+                    <button onclick="addToCart('Tahu Lada Garam', 18000)" class="mt-4 w-full bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 text-xs font-semibold py-2 rounded-lg transition-colors">
+                        + Tambah ke Pesanan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lokasi & Kontak Section -->
+        <section id="lokasi" class="max-w-5xl mx-auto px-4 py-16 border-t border-stone-800/60">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                <div class="space-y-6">
+                    <h2 class="font-serif text-3xl sm:text-4xl text-stone-100">Singgah ke Kedai</h2>
+                    <p class="text-stone-400 text-sm leading-relaxed">
+                        Kami berlokasi di kawasan tenang Tebet Barat. Tempat parkir mobil dan motor tersedia di area depan kedai.
+                    </p>
+                    
+                    <div class="space-y-4 text-xs">
+                        <div class="border-l-2 border-amber-500 pl-4 py-1">
+                            <p class="font-semibold text-stone-200 text-sm">Alamat</p>
+                            <p class="text-stone-400 mt-0.5">Jl. Tebet Barat Dalam Raya No. 42, Tebet, Jakarta Selatan</p>
+                        </div>
+                        <div class="border-l-2 border-stone-700 pl-4 py-1">
+                            <p class="font-semibold text-stone-200 text-sm">Jam Operasional</p>
+                            <p class="text-stone-400 mt-0.5">Senin sampai Minggu: 07.00 - 22.00 WIB</p>
+                        </div>
+                        <div class="border-l-2 border-stone-700 pl-4 py-1">
+                            <p class="font-semibold text-stone-200 text-sm">Kontak Pemesanan & Reservasi</p>
+                            <p class="text-stone-400 mt-0.5">WhatsApp Kasir: 0812-3456-7890</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://maps.google.com/?q=Tebet+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 font-medium text-xs px-4 py-2.5 rounded-lg transition-colors">
+                            Buka di Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6 space-y-4">
+                    <h3 class="font-medium text-stone-200 text-sm">Tentang Dapur & Seduh Senja</h3>
+                    <p class="text-stone-400 text-xs leading-relaxed">
+                        Berdiri sejak 2021 sebagai ruang berkumpul warga sekitar, pekerja lepas, dan penikmat kopi. Kami menjaga resep tetap konsisten, suasana tetap hening tanpa musik keras, dan harga yang wajar untuk santapan harian.
+                    </p>
+                    <div class="pt-4 border-t border-stone-800 flex items-center justify-between text-xs text-stone-400">
+                        <span>Pembayaran: QRIS, Tunai, Debit</span>
+                        <span>Bebas Asap Rokok (Indoor)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-stone-800/80 py-8 text-stone-500 text-xs">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Dapur & Seduh Senja. Seluruh hak cipta dilindungi.</p>
+            <p class="text-stone-400">
+                Sistem website & integrasi WhatsApp dibangun oleh 
+                <a href="https://wa.me/6281234567890?text=Halo%20Ali%20Tech,%20saya%20tertarik%20solusi%20website%20dan%20otomasi%20WA" class="text-amber-450 hover:underline font-semibold">Ali Tech</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Drawer Pesanan WhatsApp (Anti-Slop Craftsmanship) -->
+    <div id="cartDrawer" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-stone-925 border-l border-stone-800 p-6 shadow-2xl transform translate-x-full transition-transform duration-300 z-50 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+                <h3 class="font-serif text-2xl text-stone-100">Daftar Pesanan Anda</h3>
+                <button onclick="toggleCartDrawer()" class="text-stone-400 hover:text-stone-200 p-1" aria-label="Tutup ringkasan pesanan">
+                    ✕
+                </button>
+            </div>
+            
+            <div id="cartItemsList" class="py-4 space-y-3 overflow-y-auto max-h-[55vh]">
+                <p id="emptyCartNotice" class="text-xs text-stone-500 text-center py-8">
+                    Belum ada menu yang dipilih. Klik tombol "+ Tambah ke Pesanan" pada menu pilihan Anda.
+                </p>
+            </div>
+        </div>
+
+        <div class="pt-4 border-t border-stone-800 space-y-3">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-stone-400">Total Perkiraan</span>
+                <span id="cartTotalPrice" class="font-semibold text-stone-100 text-base">Rp 0</span>
+            </div>
+            <p class="text-[11px] text-stone-500">
+                Pesanan akan langsung diformat rapi dan dikirim ke nomor WhatsApp kasir kedai.
+            </p>
+            <button id="sendWaOrderBtn" onclick="sendOrderViaWhatsApp()" disabled class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-xs py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+                Kirim Pesanan ke WhatsApp Kasir
+            </button>
+        </div>
+    </div>
+    <div id="cartBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-stone-950/70 backdrop-blur-sm hidden z-40"></div>
+
+    <!-- Client-side Logic (Crafted Functional Cart) -->
+    <script>
+        const cart = [];
+
+        function addToCart(itemName, itemPrice) {
+            const existing = cart.find(i => i.name === itemName);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name: itemName, price: itemPrice, qty: 1 });
+            }
+            updateCartUI();
+            
+            // Buka drawer saat item pertama ditambahkan
+            const drawer = document.getElementById('cartDrawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                toggleCartDrawer();
+            }
+        }
+
+        function removeFromCart(itemName) {
+            const idx = cart.findIndex(i => i.name === itemName);
+            if (idx > -1) {
+                if (cart[idx].qty > 1) {
+                    cart[idx].qty--;
+                } else {
+                    cart.splice(idx, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const listEl = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotalPrice');
+            const badgeEl = document.getElementById('cartCountBadge');
+            const orderBtn = document.getElementById('sendWaOrderBtn');
+            const emptyNotice = document.getElementById('emptyCartNotice');
+
+            let total = 0;
+            let totalCount = 0;
+            listEl.innerHTML = '';
+
+            if (cart.length === 0) {
+                listEl.appendChild(emptyNotice);
+                totalEl.textContent = 'Rp 0';
+                badgeEl.classList.add('hidden');
+                orderBtn.disabled = true;
+                return;
+            }
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                totalCount += item.qty;
+
+                const itemRow = document.createElement('div');
+                itemRow.className = 'flex items-center justify-between text-xs py-2 border-b border-stone-850';
+                itemRow.innerHTML = `
+                    <div class="pr-2">
+                        <p class="font-medium text-stone-200">${item.name}</p>
+                        <p class="text-stone-500 mt-0.5">Rp ${item.price.toLocaleString('id-ID')} x ${item.qty}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="removeFromCart('${item.name}')" class="w-6 h-6 rounded bg-stone-800 text-stone-300 hover:bg-stone-700 flex items-center justify-center font-bold">-</button>
+                        <span class="w-4 text-center font-semibold text-stone-200">${item.qty}</span>
+                        <button onclick="addToCart('${item.name}', ${item.price})" class="w-6 h-6 rounded bg-stone-800 text-stone-300 hover:bg-stone-700 flex items-center justify-center font-bold">+</button>
+                    </div>
+                `;
+                listEl.appendChild(itemRow);
+            });
+
+            totalEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+            badgeEl.textContent = totalCount;
+            badgeEl.classList.remove('hidden');
+            orderBtn.disabled = false;
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartBackdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = 'cat-btn bg-stone-800 text-stone-100 font-medium px-3 py-1.5 rounded-md transition-colors';
+                } else {
+                    btn.className = 'cat-btn text-stone-400 hover:text-stone-200 px-3 py-1.5 rounded-md transition-colors';
+                }
+            });
+
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (cat === 'semua' || item.getAttribute('data-category') === cat) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        function sendOrderViaWhatsApp() {
+            if (cart.length === 0) return;
+
+            let summary = 'Halo Kasir Dapur %26 Seduh Senja, saya ingin memesan:%0A';
+            let total = 0;
+            cart.forEach((i, idx) => {
+                const subtotal = i.price * i.qty;
+                total += subtotal;
+                summary += `${idx + 1}. ${i.name} (${i.qty}x) = Rp ${subtotal.toLocaleString('id-ID')}%0A`;
+            });
+            summary += `%0ATotal: Rp ${total.toLocaleString('id-ID')}%0A%0AMohon konfirmasi nomor meja atau alamat pengirimannya ya, terima kasih!`;
+
+            window.open(`https://wa.me/6281234567890?text=${summary}`, '_blank');
+        }
+    </script>
+</body>
+</html>
