@@ -1,1 +1,268 @@
-<h1>Live Preview Ready</h1>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Preview - Super Admin Dashboard | LOGIKAin Tech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 bg-slate-900 text-white p-5 flex flex-col justify-between">
+        <div>
+            <div class="flex items-center gap-3 pb-6 border-b border-slate-800">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-indigo-600 flex items-center justify-center font-extrabold text-white shadow-lg">
+                    L
+                </div>
+                <div>
+                    <h2 class="font-bold text-base tracking-wide">LOGIKAin</h2>
+                    <span class="text-xs text-amber-400 font-semibold bg-amber-400/10 px-2 py-0.5 rounded-full">Super Admin</span>
+                </div>
+            </div>
+
+            <nav class="mt-6 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-amber-500/20 text-amber-400 font-medium text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Dashboard Utama
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    Manajemen Produk & Menu
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    Transaksi & Kasir POS
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    Stok & Gudang
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    Manajemen User & Staff
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Pengaturan Sistem
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800 text-xs text-slate-500">
+            <p>⚡ Prototype Vercel & GitHub</p>
+            <p class="text-amber-400 mt-1 font-semibold">Live Preview Terkoneksi</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Live Production Preview
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">Executive Dashboard Eksekutif</h1>
+                <p class="text-sm text-slate-500 mt-1">Sistem dirancang khusus sesuai spesifikasi kebutuhan operasional Pak Bos.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="alert('Sinkronisasi data realtime aktif!')" class="px-4 py-2 bg-white border border-slate-300 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-sm flex items-center gap-2 transition">
+                    🔄 Refresh Data
+                </button>
+                <button onclick="alert('Siap dilanjutkan ke tahap development!')" class="px-5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-bold rounded-lg text-sm shadow-md hover:from-amber-400 hover:to-amber-500 transition">
+                    🤝 Deal & Mulai Develop
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Metrics Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Omset Hari Ini</span>
+                    <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg text-sm">💰</span>
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 mt-2">Rp 4.850.000</h3>
+                <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-semibold mt-2">
+                    <span>📈 +18.4%</span>
+                    <span class="text-slate-400 font-normal">dibanding kemarin</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pesanan Masuk</span>
+                    <span class="p-2 bg-blue-50 text-blue-600 rounded-lg text-sm">⚡</span>
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 mt-2">48 Transaksi</h3>
+                <div class="flex items-center gap-1.5 text-xs text-blue-600 font-semibold mt-2">
+                    <span>🟢 8 Meja Aktif</span>
+                    <span class="text-slate-400 font-normal">saat ini</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rata-rata Order</span>
+                    <span class="p-2 bg-purple-50 text-purple-600 rounded-lg text-sm">🧾</span>
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 mt-2">Rp 101.040</h3>
+                <div class="flex items-center gap-1.5 text-xs text-purple-600 font-semibold mt-2">
+                    <span>⭐ Menu Favorit:</span>
+                    <span class="text-slate-500 font-medium">Kopi Susu Gula Aren</span>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md transition">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Alert Bahan Menipis</span>
+                    <span class="p-2 bg-amber-50 text-amber-600 rounded-lg text-sm">⚠️</span>
+                </div>
+                <h3 class="text-2xl font-black text-amber-600 mt-2">3 Item Bahan</h3>
+                <div class="flex items-center gap-1.5 text-xs text-amber-700 font-semibold mt-2">
+                    <span>Perlu Restock:</span>
+                    <span class="text-slate-500 font-normal">Susu UHT, Biji Kopi</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts & Activity Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+            <!-- Penjualan 7 Hari -->
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900">Grafik Omset Mingguan</h4>
+                        <p class="text-xs text-slate-500">Performa penjualan 7 hari terakhir</p>
+                    </div>
+                    <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">Realtime Sync</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Ringkasan Operasional -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                <div>
+                    <h4 class="font-bold text-slate-900 pb-2 border-b border-slate-100">Status Modul Sistem</h4>
+                    <ul class="mt-4 space-y-3 text-sm">
+                        <li class="flex items-center justify-between">
+                            <span class="text-slate-600">POS Kasir & Cetak Struk</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">ONLINE</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span class="text-slate-600">Payment Gateway QRIS</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">TERHUBUNG</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span class="text-slate-600">Auto Pemotong Stok</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">AKTIF</span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span class="text-slate-600">Cloud Backup & Keamanan</span>
+                            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">TERJADWAL</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-slate-900 text-white">
+                    <p class="text-xs text-slate-400">Siap Pasang di Bisnis Pak Bos?</p>
+                    <p class="text-sm font-bold text-amber-400 mt-1">Pengerjaan kilat 7-10 hari kerja!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabel Transaksi Terkini -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 mt-8 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h4 class="font-bold text-slate-900">Pesanan Masuk Terbaru (Realtime POS)</h4>
+                    <p class="text-xs text-slate-500">Daftar transaksi kasir yang sedang diproses</p>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">5 Transaksi Terakhir</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-600">
+                    <thead class="bg-slate-50 text-xs uppercase text-slate-400 font-bold border-b border-slate-100">
+                        <tr>
+                            <th class="px-6 py-3">ID Transaksi</th>
+                            <th class="px-6 py-3">Meja / Pelanggan</th>
+                            <th class="px-6 py-3">Menu Dipesan</th>
+                            <th class="px-6 py-3">Total Nominal</th>
+                            <th class="px-6 py-3">Metode Bayar</th>
+                            <th class="px-6 py-3">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="px-6 py-4 font-mono font-bold text-slate-900">#TRX-8902</td>
+                            <td class="px-6 py-4 font-medium text-slate-800">Meja 04 (Dine-in)</td>
+                            <td class="px-6 py-4">2x Kopi Susu Aren, 1x Croissant Almond</td>
+                            <td class="px-6 py-4 font-bold text-slate-900">Rp 88.000</td>
+                            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-700">QRIS Mandiri</span></td>
+                            <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lunas / Siap</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="px-6 py-4 font-mono font-bold text-slate-900">#TRX-8901</td>
+                            <td class="px-6 py-4 font-medium text-slate-800">Meja 01 (Dine-in)</td>
+                            <td class="px-6 py-4">1x Espresso Double, 1x Pasta Carbonara</td>
+                            <td class="px-6 py-4 font-bold text-slate-900">Rp 75.000</td>
+                            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700">Tunai Kasir</span></td>
+                            <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Diproses Dapur</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="px-6 py-4 font-mono font-bold text-slate-900">#TRX-8900</td>
+                            <td class="px-6 py-4 font-medium text-slate-800">Takeaway (WhatsApp)</td>
+                            <td class="px-6 py-4">4x Literan Kopi Susu Senja</td>
+                            <td class="px-6 py-4 font-bold text-slate-900">Rp 340.000</td>
+                            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded text-xs font-bold bg-indigo-50 text-indigo-700">QRIS BCA</span></td>
+                            <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Selesai</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min (Hari Ini)'],
+                datasets: [{
+                    label: 'Omset Penjualan (Juta Rp)',
+                    data: [3.2, 3.8, 3.5, 4.1, 4.6, 5.2, 4.85],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    fill: true,
+                    tension: 0.35,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#f59e0b',
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: { color: '#f1f5f9' },
+                        ticks: { callback: v => 'Rp ' + v + 'jt' }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
